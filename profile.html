@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SazónComún — Perfil</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <meta name="description" content="Tu perfil en SazónComún: revisa tus comentarios y recetas favoritas guardadas.">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SazónComún</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="mainNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="forum.html">Secciones</a></li>
+          <li class="nav-item"><a id="navProfile" class="nav-link active" aria-current="page" href="profile.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        </ul>
+        <div id="authArea" class="d-flex align-items-center gap-2"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="py-4">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="small text-secondary mb-3" aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Perfil</li>
+        </ol>
+      </nav>
+
+      <h1 class="h5 mb-3">Tu perfil</h1>
+
+      <!-- Card con datos del usuario -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="d-flex flex-column gap-1">
+            <div><span class="text-secondary">Usuario:</span> <strong id="profileUsername">—</strong></div>
+            <div><span class="text-secondary">Rol:</span> <span id="profileRole" class="badge text-bg-light">—</span></div>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              <span class="badge rounded-pill text-bg-primary">
+                Comentarios: <span id="countComments">0</span>
+              </span>
+              <span class="badge rounded-pill text-bg-warning text-dark">
+                Favoritos: <span id="countFavorites">0</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comentarios del usuario -->
+      <h2 class="h6 mb-3">Tus comentarios</h2>
+      <div id="userComments" class="vstack gap-3">
+        <!-- Se llena con profile.js -->
+      </div>
+
+      <!-- Favoritos del usuario -->
+      <h2 class="h6 mb-3 mt-4">Tus favoritos</h2>
+      <div id="userFavorites" class="row g-3">
+        <!-- Se llena con profile.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top">
+    <div class="container text-center text-secondary small">
+      © <span id="year"></span> SazónComún — Foro de recetas
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/profile.js"></script>
+</body>
+</html>
+

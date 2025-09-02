@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SazónComún — Inicio</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link href="./css/style.css" rel="stylesheet">
+
+  <!-- Meta descriptiva -->
+  <meta name="description" content="SazónComún: foro de recetas para compartir postres, platos rápidos y cocina chilena tradicional. 100% frontend con Bootstrap y jQuery.">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SazónComún</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="mainNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="forum.html">Secciones</a></li>
+          <li class="nav-item"><a id="navProfile" class="nav-link" href="profile.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        </ul>
+
+        <!-- Auth (lo rellena app.js) -->
+        <div id="authArea" class="d-flex align-items-center gap-2"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="bg-light py-5 border-bottom">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-12 col-lg-8">
+          <h1 class="display-6 mb-2">Bienvenid@ a <span class="fw-bold">SazónComún</span> 🍳</h1>
+          <p class="lead text-secondary mb-3">
+            Tu foro de <strong>recetas</strong>: comparte postres, platos rápidos y cocina chilena tradicional.
+            Crea temas, comenta y guarda tus favoritos.
+          </p>
+        </div>
+        <div class="col-12 col-lg-4">
+          <!-- Tarjeta de valores/beneficios -->
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h2 class="h6 text-uppercase text-secondary mb-3">¿Qué encontrarás?</h2>
+              <ul class="list-unstyled small mb-0">
+                <li class="mb-2">🍰 <strong>Postres & Pasteles</strong> para endulzar el día.</li>
+                <li class="mb-2">⏱️ <strong>Platos Rápidos</strong> (30 min o menos) para la semana.</li>
+                <li class="mb-2">🇨🇱 <strong>Cocina Chilena</strong> con sabor casero.</li>
+                <li class="mb-2">⭐ Guarda favoritos y vuelve cuando quieras.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div> 
+    </div>
+  </header>
+
+  <!-- Secciones -->
+  <main class="py-4">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 mb-0">Secciones destacadas</h2>
+        <a class="btn btn-sm btn-outline-secondary" href="forum.html">Ver todas</a>
+      </div>
+
+      <!-- Grid responsive: móvil 1 col, tablet 2, desktop 3 -->
+      <div id="sectionsGrid" class="row g-3">
+        <!-- Se rellena dinámicamente desde app.js con las secciones activas -->
+      </div>
+
+      
+      <div class="alert alert-success mt-4 mb-0 text-center" role="alert">
+        <em>"Cocinar con amor alimenta el alma."</em>  
+        Únete a la comunidad y comparte tus mejores recetas ❤️
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="py-4 border-top">
+    <div class="container text-center text-secondary small">
+      © <span id="year"></span> SazónComún — Foro de recetas
+    </div>
+  </footer>
+
+  <!-- jQuery + Bootstrap Bundle (JS) -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scripts propios -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
+

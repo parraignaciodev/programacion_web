@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SazónComún — Secciones</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./css/style.css" rel="stylesheet">
+  <meta name="description" content="Explora las secciones de SazónComún: Postres & Pasteles, Platos Rápidos y Cocina Chilena. Comparte y descubre recetas.">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SazónComún</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="mainNav" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="forum.html">Secciones</a></li>
+          <li class="nav-item"><a id="navProfile" class="nav-link" href="profile.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+        </ul>
+        <!-- Área de autenticación (se rellena desde app.js) -->
+        <div id="authArea" class="d-flex align-items-center gap-2"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="py-4">
+    <div class="container">
+      <!-- Encabezado / breadcrumb simple -->
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <nav class="small text-secondary" aria-label="breadcrumb">
+            <ol class="breadcrumb mb-1">
+              <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Inicio</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Secciones</li>
+            </ol>
+          </nav>
+          <h1 class="h5 mb-0" id="pageTitle">Secciones</h1>
+        </div>
+
+        <div class="d-flex gap-2">
+          <!-- Visible solo sin sectionId y si eres admin -->
+          <a class="btn btn-primary btn-sm d-none" id="newSectionBtn" href="#">Nueva sección</a>
+          <!-- Visible solo con sectionId -->
+          <a class="btn btn-primary btn-sm d-none" id="newTopicBtn" href="#">Nuevo tema</a>
+        </div>
+      </div>
+
+      <!-- Grilla de SECCIONES (modo sin sectionId) -->
+      <div id="sectionsGrid" class="row g-3"></div>
+
+      <!-- Grilla de TEMAS (modo con sectionId) -->
+      <div id="topicsGrid" class="row g-3"></div>
+    </div>
+  </main>
+
+  <!-- Modal: Nuevo Tema -->
+  <div class="modal fade" id="newTopicModal" tabindex="-1" aria-labelledby="newTopicLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <form id="newTopicForm">
+          <div class="modal-header">
+            <h1 class="modal-title fs-6" id="newTopicLabel">Crear nuevo tema</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Título</label>
+              <input id="topicTitleInput" type="text" class="form-control" maxlength="100" required>
+              <div class="form-text">Entre 5 y 100 caracteres.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contenido</label>
+              <textarea id="topicContentInput" class="form-control" rows="6" maxlength="2000" required></textarea>
+              <div class="form-text">Entre 10 y 2000 caracteres.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Publicar tema</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Sección -->
+  <div class="modal fade" id="newSectionModal" tabindex="-1" aria-labelledby="newSectionLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="newSectionForm">
+          <div class="modal-header">
+            <h1 class="modal-title fs-6" id="newSectionLabel">Crear nueva sección</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input id="sectionNameInput" type="text" class="form-control" maxlength="50" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <textarea id="sectionDescInput" class="form-control" rows="3" maxlength="200"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Crear sección</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top">
+    <div class="container text-center text-secondary small">
+      © <span id="year"></span> SazónComún — Foro de recetas
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/forum.js"></script>
+</body>
+</html>
+

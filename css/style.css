@@ -1,0 +1,336 @@
+/* ===========================
+   SazónComún — Estilos base
+   Paleta cálida + tipografía Bootstrap
+   =========================== */
+
+:root{
+  /* Colores cálidos (terracota / miel / crema) */
+  --sc-primary: #d0662b;     /* terracota */
+  --sc-primary-600:#b95723;
+  --sc-primary-700:#9d4b1d;
+
+  --sc-accent:  #e6a34a;     /* miel */
+  --sc-accent-600:#d6923b;
+
+  --sc-cream:   #fff8f1;     /* fondo crema */
+  --sc-cream-2: #fff3e6;
+
+  --sc-text:    #3d3d3d;     /* texto base */
+  --sc-muted:   #6c757d;     /* coincide con bs-secondary */
+
+  --sc-border:  #e6dfd8;
+  --sc-shadow:  0 6px 24px rgba(208,102,43,.08);
+
+  --radius-lg:  16px;
+  --radius-md:  12px;
+  --radius-sm:  10px;
+}
+
+/* ==========
+   Reset leve
+   ========== */
+html, body{
+  height:100%;
+}
+body{
+  background: var(--sc-cream);
+  color: var(--sc-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========
+   Navbar
+   ========== */
+.navbar{
+  background: #fff !important;
+  border-bottom: 1px solid var(--sc-border) !important;
+}
+.navbar .navbar-brand{
+  color: var(--sc-primary) !important;
+  letter-spacing:.2px;
+}
+.navbar .nav-link{
+  color: #555;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active{
+  color: var(--sc-primary) !important;
+}
+
+/* ==========
+   Botones (override Bootstrap)
+   ========== */
+.btn-primary{
+  background: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+.btn-primary:hover{
+  background: var(--sc-primary-600);
+  border-color: var(--sc-primary-600);
+}
+.btn-outline-primary{
+  color: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+.btn-outline-primary:hover{
+  color:#fff;
+  background: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+
+/* ==========
+   Cards
+   ========== */
+.card{
+  border: 1px solid var(--sc-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--sc-shadow);
+}
+.card .card-body{
+  padding: 1.1rem 1.1rem;
+}
+.card:hover{
+  transform: translateY(-1px);
+  transition: transform .18s ease;
+}
+
+/* ==========
+   Hero (aplica a header.bg-light existente)
+   ========== */
+header.bg-light{
+  background:
+    radial-gradient(1200px 300px at 20% -80%, #ffe7cc 0%, transparent 65%),
+    radial-gradient(900px 260px  at 120% 10%, #ffe0b8 0%, transparent 65%),
+    var(--sc-cream);
+}
+header .card{
+  background: #fff;
+}
+
+/* ==========
+   Grillas / tarjetas de secciones
+   ========== */
+#sectionsGrid .card{
+  background: #fff;
+}
+#sectionsGrid .card-title{
+  color: var(--sc-primary-700);
+  font-weight: 700;
+}
+#sectionsGrid .btn{
+  border-radius: var(--radius-sm);
+}
+
+/* ==========
+   Alertas “inspiración”
+   ========== */
+.alert-success{
+  background: linear-gradient(0deg, #eafff3, #eafff3);
+  border: 1px solid #d6f5e3;
+  color: #2d5b3f;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(45,91,63,.06);
+}
+
+/* ==========
+   Footer
+   ========== */
+footer{
+  background: #fff;
+  border-top: 1px solid var(--sc-border);
+}
+
+/* ==========
+   Utilidades
+   ========== */
+.text-secondary{ color: var(--sc-muted) !important; }
+
+.border-dashed{
+  border: 2px dashed var(--sc-border);
+  border-radius: var(--radius-md);
+}
+
+/* Badges cálidos (por si los usas) */
+.badge.bg-light.text-dark{
+  background: #fff5e8 !important;
+  color: #5a3a1b !important;
+  border: 1px solid #ffe1c2;
+}
+
+/* Inputs y modales (coherencia) */
+.form-control, .form-select{
+  border-radius: var(--radius-sm);
+  border-color: #e7e2dc;
+}
+.form-control:focus, .form-select:focus{
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 .25rem rgba(230,163,74,.15);
+}
+.modal-content{
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--sc-border);
+}
+
+/* ==========
+   Responsive tweaks
+   ========== */
+@media (max-width: 991.98px){
+  header .display-6{
+    font-size: 1.75rem;
+  }
+  header .lead{
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 575.98px){
+  .navbar .navbar-brand{
+    font-size: 1.05rem;
+  }
+}
+
+/* Imágenes en tarjetas (secciones y temas) */
+.card-img-top{
+  display:block;
+  width:100%;
+  height:180px;        /* uniformidad visual */
+  object-fit: cover;   /* recorta centrado sin deformar */
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+@media (min-width: 992px){
+  /* Un pelín más altas en desktop si te gusta */
+  .card-img-top{ height: 200px; }
+}
+
+
+/* ===========================
+   SazónComún — Extensiones UI
+   Enfocado a forum, topic, profile y admin
+   =========================== */
+
+/* ---------- Enlaces y breadcrumb ---------- */
+a {
+  color: var(--sc-primary);
+  text-decoration-color: rgba(208,102,43,.35);
+}
+a:hover { color: var(--sc-primary-600); }
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--sc-muted);
+}
+
+/* ---------- Tarjetas de temas y secciones ---------- */
+#topicsGrid .card,
+#sectionsGrid .card {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+#topicsGrid .card:hover,
+#sectionsGrid .card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(157,75,29,.08);
+}
+#topicsGrid .card-title { color: var(--sc-primary-700); }
+
+/* ---------- Topic (detalle) ---------- */
+#topicCard .card-body {
+  background:
+    radial-gradient(900px 160px at 110% -40%, #fff3e3 0%, transparent 60%),
+    #fff;
+}
+#topicMeta { color: var(--sc-muted) !important; }
+
+/* Lista de comentarios */
+#commentsList .card {
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(0,0,0,.03);
+}
+#commentsList .card-body {
+  padding: .9rem 1rem;
+}
+
+/* Botones de acciones del aside */
+#likeBtn, #dislikeBtn, #favBtn {
+  border-radius: var(--radius-sm);
+}
+#likeBtn.active, #dislikeBtn.active, #favBtn.active {
+  color: #fff;
+  border-color: transparent;
+}
+#likeBtn.active    { background: #2a9d8f; }   /* verde azulado suave */
+#dislikeBtn.active { background: #6c757d; }   /* gris */
+#favBtn.active     { background: var(--sc-accent-600); }
+
+/* ---------- Perfil ---------- */
+#userFavorites .card:hover {
+  box-shadow: 0 12px 34px rgba(230,163,74,.15);
+}
+#profileRole.text-bg-danger,
+#profileRole.text-bg-success {
+  border-radius: 999px;
+  padding: .2rem .5rem;
+}
+
+/* Estado “vacío” amigable */
+#userComments .card .card-body.text-secondary,
+#userFavorites .card .card-body.text-secondary {
+  color: #7b7b7b !important;
+}
+
+/* ---------- Admin ---------- */
+/* Pestañas (pills) con acento cálido */
+.nav-pills .nav-link {
+  border-radius: 999px;
+  color: #6b6b6b;
+}
+.nav-pills .nav-link.active {
+  background: var(--sc-accent);
+  color: #2e2e2e;
+}
+
+/* Tablas */
+#tabUsers .table thead th,
+#tabSections .table thead th,
+#tabTopics .table thead th {
+  background: #fff7ea;
+  border-bottom-color: #ffe1c2;
+}
+#tabUsers .table tbody td,
+#tabSections .table tbody td,
+#tabTopics .table tbody td {
+  vertical-align: middle;
+}
+#tabSections .badge.bg-success { background: #58b368 !important; }
+#tabSections .badge.bg-secondary { background: #c5c5c5 !important; color:#2e2e2e; }
+
+/* Botones en admin */
+#tabTopics .btn-outline-secondary,
+#tabSections .btn-outline-secondary {
+  border-color: #d9d2ca;
+  color: #5e5e5e;
+}
+#tabTopics .btn-outline-secondary:hover,
+#tabSections .btn-outline-secondary:hover {
+  background: #f8f4ef;
+}
+
+/* Modal admin coherente con paleta */
+#adminNewSectionModal .modal-content {
+  background: #fff;
+  border: 1px solid var(--sc-border);
+  box-shadow: var(--sc-shadow);
+}
+
+/* ---------- Utilidades suaves ---------- */
+.soft-shadow { box-shadow: var(--sc-shadow); }
+.muted-divider { border-top: 1px dashed var(--sc-border); }
+.cursor-pointer { cursor: pointer; }
+
+/* Ajuste general de títulos de tarjetas largas */
+.card-title.h6 { line-height: 1.25; }
+
+/* Ajuste responsivo adicional para grids densos */
+@media (max-width: 575.98px){
+  #sectionsGrid .card-body,
+  #topicsGrid .card-body { padding: .95rem; }
+}

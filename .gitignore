@@ -1,0 +1,42 @@
+# Entorno virtual
+.venv/
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+
+# Logs y dumps
+*.log
+*.pot
+*.pyproj
+*.sublime-project
+*.sublime-workspace
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Django
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/
+.collectstatic/
+.env
+.env.*
+*.bak
+
+# Coverage / tests
+htmlcov/
+.coverage
+.tox/
+.pytest_cache/

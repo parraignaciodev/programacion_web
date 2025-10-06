@@ -40,3 +40,25 @@ htmlcov/
 .coverage
 .tox/
 .pytest_cache/
+
+# Archivos de configuración y datos locales
+*.oracle_wallet/
+wallet/
+*.zip
+*.tar.gz
+
+# Configuración específica del entorno
+*.local
+*.cfg
+*.ini
+
+
+# Archivos temporales de VSCode o PyCharm
+*.code-workspace
+
+# Archivos generados por Gunicorn o Heroku
+*.pid
+*.log
+
+# Requerimientos
+!requirements.txt

@@ -8,6 +8,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("forum.urls")),             # foro (páginas y panel propio)
     path("accounts/", include("accounts.urls")), # login/registro
+    path("api/", include("api.urls")),
 ]
 
 # Servir media en desarrollo:

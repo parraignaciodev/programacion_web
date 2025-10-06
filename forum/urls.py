@@ -48,5 +48,8 @@ urlpatterns = [
     # Crear sección/tema (POST clásico)
     path("secciones/nueva/", views.new_section, name="new_section"),
     path("secciones/<int:section_id>/nuevo/", views.new_topic, name="new_topic"),
+
+    path("inspiracion/", views.inspiration, name="inspiration"),
+
 ]
 

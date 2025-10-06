@@ -503,3 +503,7 @@ def profile_update(request):
 
     messages.success(request, "Perfil actualizado correctamente.")
     return redirect("forum:profile")
+
+@require_GET
+def inspiration(request):
+    return render(request, "inspiration.html")

@@ -306,6 +306,8 @@ $(function () {
     if ($container.is(':visible')) {
       $container.slideUp();
       return;
+    } else {
+      loadComments(topicId, $container);
     }
 
     // Cargar comentarios

@@ -6,8 +6,9 @@ from django.http import JsonResponse, Http404
 from django.db.models import Count, IntegerField, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
 from django.contrib.auth.models import User
-from django.urls import reverse
 from django.contrib import messages
+from django.urls import reverse
+from django.utils.decorators import method_decorator
 from .forms import ProfileEditForm
 
 from .models import Section, Topic, Comment, Profile, Rating
@@ -122,36 +123,78 @@ def comment_create(request, topic_id: int):
 @login_required
 @require_POST
 def topic_like(request, topic_id: int):
-    """Marca like (1). Si existía dislike, lo cambia a like. POST clásico."""
+    """Toggle like (1). Si existía dislike, lo cambia. Si ya era like, lo quita (neutral)."""
     topic = get_object_or_404(Topic, pk=topic_id, status__in=["active", "hidden"])
-    rating, created = Rating.objects.get_or_create(topic=topic, user=request.user, defaults={"value": 1})
-    if not created and rating.value != 1:
-        rating.value = 1
-        rating.save(update_fields=["value"])
+    rating = Rating.objects.filter(topic=topic, user=request.user).first()
+
+    if rating and rating.value == 1:
+        rating.delete()
+        user_state = None
+    else:
+        if rating:
+            rating.value = 1
+            rating.save(update_fields=["value"])
+        else:
+            Rating.objects.create(topic=topic, user=request.user, value=1)
+        user_state = "like"
+
+    likes = Rating.objects.filter(topic=topic, value=1).count()
+    dislikes = Rating.objects.filter(topic=topic, value=-1).count()
+
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        return JsonResponse({"likes": likes, "dislikes": dislikes, "user_state": user_state})
+
     return redirect(reverse("forum:topic_detail", args=[topic.id]))
 
 
 @login_required
 @require_POST
 def topic_dislike(request, topic_id: int):
-    """Marca dislike (-1). Si existía like, lo cambia a dislike. POST clásico."""
+    """Toggle dislike (-1). Si existía like, lo cambia. Si ya era dislike, lo quita (neutral)."""
     topic = get_object_or_404(Topic, pk=topic_id, status__in=["active", "hidden"])
-    rating, created = Rating.objects.get_or_create(topic=topic, user=request.user, defaults={"value": -1})
-    if not created and rating.value != -1:
-        rating.value = -1
-        rating.save(update_fields=["value"])
+    rating = Rating.objects.filter(topic=topic, user=request.user).first()
+
+    if rating and rating.value == -1:
+        # ya tenía dislike -> quitar
+        rating.delete()
+        user_state = None
+    else:
+        # no tenía dislike -> poner dislike (y si había like, se sobreescribe)
+        if rating:
+            rating.value = -1
+            rating.save(update_fields=["value"])
+        else:
+            Rating.objects.create(topic=topic, user=request.user, value=-1)
+        user_state = "dislike"
+
+    likes = Rating.objects.filter(topic=topic, value=1).count()
+    dislikes = Rating.objects.filter(topic=topic, value=-1).count()
+
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        return JsonResponse({"likes": likes, "dislikes": dislikes, "user_state": user_state})
+
     return redirect(reverse("forum:topic_detail", args=[topic.id]))
 
 
 @login_required
 @require_POST
 def topic_toggle_fav(request, topic_id: int):
-    """Añade o quita el tema de favoritos del usuario. POST clásico."""
+    """Añade o quita el tema de favoritos del usuario."""
     topic = get_object_or_404(Topic, pk=topic_id, status__in=["active", "hidden"])
+
     if topic.favorites.filter(pk=request.user.pk).exists():
         topic.favorites.remove(request.user)
+        is_favorite = False
     else:
         topic.favorites.add(request.user)
+        is_favorite = True
+
+    count = topic.favorites.count()
+
+    # Si es AJAX, responder JSON
+    if request.headers.get("x-requested-with") == "XMLHttpRequest":
+        return JsonResponse({"is_favorite": is_favorite, "count": count})
+
     return redirect(reverse("forum:topic_detail", args=[topic.id]))
 
 

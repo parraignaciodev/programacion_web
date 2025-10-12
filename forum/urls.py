@@ -12,13 +12,13 @@ urlpatterns = [
     path("secciones/", views.sections_list, name="sections_list"),
     path("secciones/<int:section_id>/", views.section_detail, name="section_detail"),
 
-    # (Compat) antiguo /forum/?sectionId=... -> mantenemos para no romper enlaces viejos
+    
     path("forum/", views.sections_legacy, name="forum_sections_legacy"),
 
     # Tema por ID (ruta canónica)
     path("tema/<int:topic_id>/", views.topic_detail, name="topic_detail"),
 
-    # Acciones sobre el tema (POST clásico, sin AJAX por ahora)
+    # Acciones sobre el tema
     path("tema/<int:topic_id>/comentar/", views.comment_create, name="comment_create"),
     path("tema/<int:topic_id>/like/", views.topic_like, name="topic_like"),
     path("tema/<int:topic_id>/dislike/", views.topic_dislike, name="topic_dislike"),

@@ -46,6 +46,12 @@
                 {% endif %}
               </div>
 
+              <div class="mb-3">
+                <label for="id_email" class="form-label">Correo electrónico</label>
+                {{ form.email }}
+                <div class="form-text">Usado para recuperar contraseña. Debe ser único.</div>
+              </div>
+
               {# Password1 #}
               <div class="mb-3">
                 <label for="id_password1" class="form-label">Contraseña</label>

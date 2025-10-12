@@ -14,3 +14,15 @@ from django.core.wsgi import get_wsgi_application
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sazoncomun.settings')
 
 application = get_wsgi_application()
+
+try:
+    from django.contrib.auth.models import User
+    if not User.objects.filter(username="admin").exists():
+        User.objects.create_superuser(
+            username="Esteban",
+            email="parraignacioe@gmail.com",
+            password="Adminpass123."
+        )
+        print("Superusuario 'admin' creado automáticamente ✅")
+except Exception as e:
+    print(f"⚠️ Error al crear superusuario: {e}")
